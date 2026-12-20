@@ -1,0 +1,1733 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ôn Tập Tin Học Lớp 4 - Trường Tiểu Học Hậu Thạnh</title>
+    <style>
+        /* Thiết lập biến màu và kiểu dáng cơ bản hoàn toàn nội tuyến để chạy offline 100% */
+        :root {
+            --primary: #0284c7;
+            --primary-dark: #0369a1;
+            --primary-light: #e0f2fe;
+            --accent: #f97316;
+            --accent-light: #ffedd5;
+            --success: #10b981;
+            --success-bg: #ecfdf5;
+            --success-border: #10b981;
+            --danger: #ef4444;
+            --danger-bg: #fef2f2;
+            --danger-border: #ef4444;
+            --bg-page: #f0f9ff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border-color: #e2e8f0;
+            --radius-lg: 20px;
+            --radius-md: 14px;
+            --radius-sm: 10px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: var(--bg-page);
+            background-image: radial-gradient(#bae6fd 1px, transparent 1px);
+            background-size: 24px 24px;
+            color: var(--text-main);
+            line-height: 1.5;
+            padding-bottom: 64px;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Thanh tiêu đề & Tiến độ cố định phía trên */
+        .sticky-header {
+            position: sticky;
+            top: 0;
+            z-index: 30;
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid #bae6fd;
+            box-shadow: 0 2px 10px rgba(2, 132, 199, 0.08);
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 16px;
+        }
+
+        .header-inner {
+            padding: 12px 16px;
+        }
+
+        .header-top {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .brand-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #0ea5e9, #2563eb);
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            box-shadow: 0 4px 10px rgba(37, 99, 235, 0.25);
+        }
+
+        .brand-school {
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--primary);
+        }
+
+        .brand-title {
+            font-size: 15px;
+            font-weight: 800;
+            color: var(--text-main);
+            line-height: 1.25;
+        }
+
+        .toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 12px;
+            border-radius: 12px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            border: 1px solid transparent;
+            transition: all 0.15s ease;
+            font-family: inherit;
+        }
+
+        .btn:active {
+            transform: scale(0.97);
+        }
+
+        .btn-shuffle {
+            background-color: #fffbeb;
+            color: #b45309;
+            border-color: #fde68a;
+        }
+
+        .btn-shuffle:hover {
+            background-color: #fef3c7;
+        }
+
+        .btn-shuffle.active {
+            background-color: #f59e0b;
+            color: #ffffff;
+            border-color: #f59e0b;
+        }
+
+        .btn-reset {
+            background-color: #fff1f2;
+            color: #e11d48;
+            border-color: #fecdd3;
+        }
+
+        .btn-reset:hover {
+            background-color: #ffe4e6;
+        }
+
+        .btn-download {
+            background-color: #ecfdf5;
+            color: #047857;
+            border-color: #a7f3d0;
+        }
+
+        .btn-download:hover {
+            background-color: #d1fae5;
+        }
+
+        /* Thanh tiến độ */
+        .progress-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .progress-track {
+            flex: 1;
+            height: 10px;
+            background-color: #f1f5f9;
+            border-radius: 999px;
+            overflow: hidden;
+            border: 1px solid #e2e8f0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #38bdf8, #10b981);
+            border-radius: 999px;
+            transition: width 0.3s ease;
+        }
+
+        .progress-label {
+            font-size: 12px;
+            font-weight: 800;
+            color: #475569;
+            white-space: nowrap;
+        }
+
+        /* Banner chào mừng */
+        .hero-banner {
+            margin-top: 22px;
+            margin-bottom: 22px;
+            background: linear-gradient(135deg, #0ea5e9, #2563eb 60%, #4f46e5);
+            border-radius: 24px;
+            padding: 22px 24px;
+            color: #ffffff;
+            box-shadow: 0 10px 25px rgba(37, 99, 235, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.2);
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .hero-banner h2 {
+            font-size: 21px;
+            font-weight: 800;
+            margin-bottom: 6px;
+        }
+
+        .hero-banner p {
+            font-size: 14px;
+            color: #e0f2fe;
+            max-width: 720px;
+        }
+
+        .hero-circle-1 {
+            position: absolute;
+            right: -25px;
+            bottom: -35px;
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            pointer-events: none;
+        }
+
+        .hero-circle-2 {
+            position: absolute;
+            right: 65px;
+            top: -40px;
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            pointer-events: none;
+        }
+
+        /* Bộ lọc nhóm câu hỏi */
+        .filter-section {
+            margin-bottom: 20px;
+        }
+
+        .filter-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 8px;
+        }
+
+        .filter-title {
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--text-muted);
+        }
+
+        .filter-count {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .filter-list {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            overflow-x: auto;
+            padding-bottom: 4px;
+        }
+
+        .filter-list::-webkit-scrollbar {
+            display: none;
+        }
+
+        .filter-btn {
+            padding: 8px 14px;
+            border-radius: 12px;
+            font-size: 13px;
+            font-weight: 700;
+            border: 1px solid var(--border-color);
+            background-color: #ffffff;
+            color: #475569;
+            white-space: nowrap;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            font-family: inherit;
+        }
+
+        .filter-btn:hover {
+            background-color: #f0f9ff;
+            color: var(--primary-dark);
+            border-color: #bae6fd;
+        }
+
+        .filter-btn.active {
+            background-color: var(--primary);
+            color: #ffffff;
+            border-color: var(--primary);
+            box-shadow: 0 2px 6px rgba(2, 132, 199, 0.25);
+        }
+
+        /* Danh sách thẻ câu hỏi */
+        .questions-list {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .q-card {
+            background-color: #ffffff;
+            border-radius: 24px;
+            padding: 20px 22px;
+            border: 2px solid #e2e8f0;
+            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+            transition: all 0.2s ease;
+        }
+
+        .q-card.answered-correct {
+            border-color: #6ee7b7;
+            box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.1);
+        }
+
+        .q-card.answered-wrong {
+            border-color: #fda4af;
+            box-shadow: 0 0 0 4px rgba(244, 63, 94, 0.1);
+        }
+
+        .q-meta {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .q-badges {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .badge-num {
+            padding: 4px 12px;
+            border-radius: 10px;
+            background-color: var(--primary);
+            color: #ffffff;
+            font-weight: 800;
+            font-size: 13px;
+        }
+
+        .badge-ref {
+            padding: 4px 10px;
+            border-radius: 10px;
+            background-color: #f0f9ff;
+            color: var(--primary-dark);
+            border: 1px solid #bae6fd;
+            font-weight: 700;
+            font-size: 12px;
+        }
+
+        .badge-topic {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-muted);
+            background-color: #f1f5f9;
+            padding: 4px 10px;
+            border-radius: 8px;
+        }
+
+        .q-text {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 16px;
+            line-height: 1.55;
+        }
+
+        .options-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .opt-btn {
+            width: 100%;
+            text-align: left;
+            padding: 13px 16px;
+            border-radius: 16px;
+            border: 2px solid #e2e8f0;
+            background-color: #f8fafc;
+            color: #334155;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            font-family: inherit;
+        }
+
+        .opt-btn:hover:not(:disabled) {
+            background-color: #f0f9ff;
+            border-color: #7dd3fc;
+        }
+
+        .opt-btn:disabled {
+            cursor: default;
+        }
+
+        .opt-letter {
+            width: 32px;
+            height: 32px;
+            border-radius: 10px;
+            border: 2px solid #cbd5e1;
+            background-color: #ffffff;
+            color: #334155;
+            font-weight: 800;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .opt-content {
+            font-size: 15px;
+            line-height: 1.45;
+            flex: 1;
+        }
+
+        /* Trạng thái đáp án đúng */
+        .opt-btn.is-correct {
+            background-color: var(--success-bg);
+            border-color: var(--success-border);
+            color: #064e3b;
+            font-weight: 700;
+        }
+
+        .opt-btn.is-correct .opt-letter {
+            background-color: var(--success);
+            border-color: var(--success);
+            color: #ffffff;
+        }
+
+        /* Trạng thái đáp án sai do học sinh chọn */
+        .opt-btn.is-wrong {
+            background-color: var(--danger-bg);
+            border-color: var(--danger-border);
+            color: #881337;
+            font-weight: 600;
+        }
+
+        .opt-btn.is-wrong .opt-letter {
+            background-color: var(--danger);
+            border-color: var(--danger);
+            color: #ffffff;
+        }
+
+        /* Trạng thái các đáp án nhiễu còn lại */
+        .opt-btn.is-dimmed {
+            background-color: #f8fafc;
+            border-color: #f1f5f9;
+            color: #94a3b8;
+        }
+
+        .opt-btn.is-dimmed .opt-letter {
+            background-color: #f1f5f9;
+            border-color: #e2e8f0;
+            color: #94a3b8;
+        }
+
+        .status-icon {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .status-icon.correct {
+            background-color: var(--success);
+        }
+
+        .status-icon.wrong {
+            background-color: var(--danger);
+        }
+
+        /* Hộp giải thích phản hồi tức thì */
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-6px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .feedback-box {
+            margin-top: 14px;
+            padding: 14px 16px;
+            border-radius: 16px;
+            border: 1px solid;
+            animation: slideDown 0.22s ease-out forwards;
+        }
+
+        .feedback-box.correct {
+            background-color: #ecfdf5;
+            border-color: #a7f3d0;
+        }
+
+        .feedback-box.wrong {
+            background-color: #fffbeb;
+            border-color: #fde68a;
+        }
+
+        .feedback-title {
+            font-size: 14px;
+            font-weight: 800;
+            margin-bottom: 4px;
+        }
+
+        .feedback-box.correct .feedback-title {
+            color: #047857;
+        }
+
+        .feedback-box.wrong .feedback-title {
+            color: #e11d48;
+        }
+
+        .feedback-exp {
+            font-size: 14px;
+            color: #334155;
+        }
+
+        /* Phần II: Thực hành */
+        .practice-wrapper {
+            margin-top: 40px;
+        }
+
+        .practice-header {
+            background: linear-gradient(135deg, #f59e0b, #ea580c);
+            border-radius: 24px;
+            padding: 18px 22px;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            box-shadow: 0 6px 18px rgba(234, 88, 12, 0.2);
+            margin-bottom: 18px;
+        }
+
+        .practice-icon {
+            width: 46px;
+            height: 46px;
+            border-radius: 14px;
+            background: rgba(255, 255, 255, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .practice-sub {
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: #fef3c7;
+        }
+
+        .practice-title {
+            font-size: 19px;
+            font-weight: 800;
+        }
+
+        .practice-card {
+            background-color: #fdfbf7;
+            border: 2px solid #fde68a;
+            border-radius: 24px;
+            padding: 22px 24px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+        }
+
+        .practice-intro {
+            font-size: 15px;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 16px;
+        }
+
+        .step-list {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .step-item {
+            background-color: #ffffff;
+            border: 1px solid #e7e5e4;
+            border-radius: 18px;
+            padding: 16px 18px;
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+        }
+
+        .step-badge {
+            padding: 6px 12px;
+            border-radius: 10px;
+            background-color: #1d63b8;
+            color: #ffffff;
+            font-weight: 800;
+            font-size: 13px;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .step-badge.orange {
+            background-color: #ea580c;
+        }
+
+        .step-body {
+            font-size: 15px;
+            color: #1e293b;
+            line-height: 1.6;
+            flex: 1;
+        }
+
+        .slide-bullets {
+            margin-top: 10px;
+            padding-left: 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .slide-bullets li {
+            color: #334155;
+        }
+
+        .code-pill {
+            display: inline-block;
+            background-color: #f1f5f9;
+            border: 1px solid #cbd5e1;
+            padding: 1px 8px;
+            border-radius: 6px;
+            font-family: Consolas, Monaco, monospace;
+            font-weight: 700;
+            color: #0f172a;
+            font-size: 14px;
+        }
+
+        /* Footer */
+        .footer {
+            margin-top: 32px;
+            text-align: center;
+            font-size: 12px;
+            color: #94a3b8;
+        }
+
+        /* Modal xác nhận làm lại bài & thông báo tải tệp */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 50;
+            background: rgba(15, 23, 42, 0.5);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+
+        .modal-backdrop.open {
+            display: flex;
+        }
+
+        .modal-box {
+            background: #ffffff;
+            border-radius: 24px;
+            max-width: 380px;
+            width: 100%;
+            padding: 24px;
+            text-align: center;
+            box-shadow: 0 20px 35px rgba(0, 0, 0, 0.15);
+            animation: slideDown 0.2s ease-out;
+        }
+
+        .modal-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 14px;
+            background: #ffe4e6;
+            color: #e11d48;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 14px;
+        }
+
+        .modal-title {
+            font-size: 18px;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .modal-desc {
+            font-size: 14px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .modal-actions button {
+            flex: 1;
+            padding: 10px 14px;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 14px;
+            border: none;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        .btn-cancel {
+            background: #f1f5f9;
+            color: #334155;
+        }
+
+        .btn-confirm {
+            background: #e11d48;
+            color: #ffffff;
+        }
+
+        /* Toast thông báo tải tệp */
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 60;
+            background: #065f46;
+            color: #ffffff;
+            padding: 12px 18px;
+            border-radius: 14px;
+            font-size: 13px;
+            font-weight: 700;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            display: none;
+            align-items: center;
+            gap: 8px;
+            animation: slideDown 0.2s ease-out;
+        }
+
+        .toast.show {
+            display: flex;
+        }
+
+        @media (max-width: 640px) {
+            .brand-title {
+                font-size: 14px;
+            }
+            .q-card {
+                padding: 16px;
+            }
+            .step-item {
+                flex-direction: column;
+                gap: 8px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Thanh điều hướng & tiến độ cố định phía trên -->
+    <header class="sticky-header">
+        <div class="container header-inner">
+            <div class="header-top">
+                <div class="brand">
+                    <div class="brand-icon" aria-hidden="true">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                            <line x1="8" y1="21" x2="16" y2="21"></line>
+                            <line x1="12" y1="17" x2="12" y2="21"></line>
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="brand-school">Trường Tiểu Học Hậu Thạnh</div>
+                        <h1 class="brand-title">Ôn Tập Tin Học Khối 4 (HKI 2026–2027)</h1>
+                    </div>
+                </div>
+
+                <div class="toolbar">
+                    <button id="btn-shuffle" type="button" class="btn btn-shuffle" onclick="toggleShuffle()" title="Đảo vị trí đáp án A, B, C, D để luyện trí nhớ">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="16 3 21 3 21 8"></polyline>
+                            <line x1="4" y1="20" x2="21" y2="3"></line>
+                            <polyline points="21 16 21 21 16 21"></polyline>
+                            <line x1="15" y1="15" x2="21" y2="21"></line>
+                            <line x1="4" y1="4" x2="9" y2="9"></line>
+                        </svg>
+                        <span id="shuffle-label">Trộn đáp án: Tắt</span>
+                    </button>
+
+                    <button type="button" class="btn btn-reset" onclick="openResetModal()">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="1 4 1 10 7 10"></polyline>
+                            <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+                        </svg>
+                        <span>Làm lại từ đầu</span>
+                    </button>
+
+                    <button type="button" class="btn btn-download" onclick="downloadOfflineHTML()" title="Tải tệp HTML này về máy tính để chạy offline không cần Internet">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="7 10 12 15 17 10"></polyline>
+                            <line x1="12" y1="15" x2="12" y2="3"></line>
+                        </svg>
+                        <span>Tải tệp HTML về máy</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Thanh tiến độ thực hiện -->
+            <div class="progress-row">
+                <div class="progress-track">
+                    <div id="progress-bar" class="progress-fill"></div>
+                </div>
+                <span id="progress-text" class="progress-label">Đã làm: 0 / 30 câu</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Nội dung chính -->
+    <main class="container">
+        <!-- Thẻ chào mừng -->
+        <section class="hero-banner">
+            <div class="hero-badge">📚 ĐỀ CƯƠNG ÔN TẬP HỌC KÌ I • MÔN TIN HỌC KHỐI 4 • NĂM HỌC 2026–2027</div>
+            <h2>Chào các bạn học sinh Lớp 4! 👋</h2>
+            <p>
+                Em hãy nháy chọn một đáp án <strong>A, B, C hoặc D</strong> cho từng câu hỏi bên dưới. Ngay sau khi trả lời, hệ thống sẽ chấm và giải thích chi tiết ngay tại câu hỏi đó!
+            </p>
+            <div class="hero-circle-1"></div>
+            <div class="hero-circle-2"></div>
+        </section>
+
+        <!-- Bộ lọc chủ đề -->
+        <section class="filter-section">
+            <div class="filter-header">
+                <span class="filter-title">Lọc theo nhóm chủ đề câu hỏi:</span>
+                <span id="filter-count" class="filter-count">Đang hiện: 30 câu</span>
+            </div>
+            <div id="filter-container" class="filter-list"></div>
+        </section>
+
+        <!-- Danh sách 30 câu hỏi trắc nghiệm -->
+        <section id="questions-container" class="questions-list"></section>
+
+        <!-- Phần II: Thực hành (5 điểm) -->
+        <section class="practice-wrapper">
+            <div class="practice-header">
+                <div class="practice-icon" aria-hidden="true">
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                        <line x1="8" y1="21" x2="16" y2="21"></line>
+                        <line x1="12" y1="17" x2="12" y2="21"></line>
+                    </svg>
+                </div>
+                <div>
+                    <div class="practice-sub">Góc Luyện Tập Trên Máy Tính</div>
+                    <h3 class="practice-title">II. PHẦN THỰC HÀNH (5 ĐIỂM)</h3>
+                </div>
+            </div>
+
+            <div class="practice-card">
+                <p class="practice-intro">Em hãy thực hiện các yêu cầu sau trên máy tính:</p>
+
+                <div class="step-list">
+                    <!-- Bước 1 -->
+                    <div class="step-item">
+                        <span class="step-badge">Bước 1</span>
+                        <div class="step-body">
+                            Tạo một thư mục mới tại ổ đĩa <strong>D</strong> và đặt tên theo mẫu: <span class="code-pill">HoTen_Lop</span> (Ví dụ: <span class="code-pill">GiaHuy_4A1</span>).
+                        </div>
+                    </div>
+
+                    <!-- Bước 2 -->
+                    <div class="step-item">
+                        <span class="step-badge">Bước 2</span>
+                        <div class="step-body">
+                            Khởi động phần mềm trình chiếu <strong>Microsoft PowerPoint</strong>, tạo một bài trình chiếu gồm <strong>4 trang chiếu</strong> với chủ đề <strong>"Nội quy phòng máy tính"</strong>:
+                            <ul class="slide-bullets">
+                                <li><strong>Trang 1 (Trang tiêu đề):</strong> Gõ tiêu đề <em>"Nội quy phòng máy tính"</em>, họ và tên, lớp của em.</li>
+                                <li><strong>Trang 2:</strong> Nêu ít nhất 3 quy tắc cần thực hiện trong phòng máy tính (như ngồi đúng tư thế, không ăn uống gần máy, tắt máy đúng cách...) và sử dụng công cụ gạch đầu dòng (<strong>Bullets</strong>).</li>
+                                <li><strong>Trang 3:</strong> Chèn 1 hình ảnh minh họa phù hợp (từ thư mục ảnh có sẵn trên máy) kèm 1–2 dòng chú thích ngắn về bảo quản thiết bị.</li>
+                                <li><strong>Trang 4:</strong> Gõ lời cảm ơn người xem.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Bước 3 -->
+                    <div class="step-item">
+                        <span class="step-badge orange">Bước 3</span>
+                        <div class="step-body">
+                            Định dạng văn bản trên các trang chiếu (chọn phông chữ, cỡ chữ, kiểu chữ đậm/nghiêng, màu chữ nổi bật, dễ đọc) cho bài trình chiếu.
+                        </div>
+                    </div>
+
+                    <!-- Bước 4 -->
+                    <div class="step-item">
+                        <span class="step-badge orange">Bước 4</span>
+                        <div class="step-body">
+                            Lưu tệp trình chiếu với tên <span class="code-pill">NoiQuyPhongMay</span> vào đúng thư mục vừa tạo ở Bước 1 và thoát khỏi phần mềm đúng cách.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Chân trang -->
+        <footer class="footer">
+            <p>Tài liệu ôn tập Học kì I dành cho học sinh Khối 4 • Trường Tiểu Học Hậu Thạnh • Năm học 2026–2027</p>
+        </footer>
+    </main>
+
+    <!-- Hộp thoại xác nhận làm lại từ đầu -->
+    <div id="reset-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title-text">
+        <div class="modal-box">
+            <div class="modal-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="1 4 1 10 7 10"></polyline>
+                    <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+                </svg>
+            </div>
+            <h3 id="modal-title-text" class="modal-title">Làm lại từ đầu?</h3>
+            <p class="modal-desc">Toàn bộ các câu em đã trả lời sẽ được xóa để em luyện tập lại từ đầu nhé!</p>
+            <div class="modal-actions">
+                <button type="button" class="btn-cancel" onclick="closeResetModal()">Hủy bỏ</button>
+                <button type="button" class="btn-confirm" onclick="confirmReset()">Đồng ý làm lại</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Thông báo nổi khi tải tệp -->
+    <div id="toast-msg" class="toast">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12"></polyline>
+        </svg>
+        <span>Đã tải tệp HTML về máy tính của bạn!</span>
+    </div>
+
+    <script>
+        // Bộ dữ liệu đầy đủ 30 câu hỏi trắc nghiệm từ đề cương Khối 4
+        const QUIZ_DATA = [
+            {
+                id: 1,
+                ref: "Câu 1.1",
+                group: 1,
+                topic: "Phần cứng & Phần mềm",
+                question: "Phần cứng máy tính là gì?",
+                options: [
+                    "Những bộ phận của máy tính mà em có thể nhận ra qua hình dạng của chúng.",
+                    "Những thứ không có hình dạng mà em chỉ thấy kết quả hoạt động của chúng.",
+                    "Các trò chơi và phần mềm trình chiếu được cài đặt sẵn trong máy tính.",
+                    "Các tệp văn bản và hình ảnh do học sinh tự tạo ra trên màn hình."
+                ],
+                correctIndex: 0,
+                explanation: "Phần cứng máy tính là những bộ phận vật lí cụ thể của máy tính mà em có thể nhìn thấy hình dạng và chạm vào được."
+            },
+            {
+                id: 2,
+                ref: "Câu 1.2",
+                group: 1,
+                topic: "Phần cứng & Phần mềm",
+                question: "Thiết bị nào dưới đây là phần cứng của máy tính?",
+                options: [
+                    "Phần mềm trình chiếu.",
+                    "Trò chơi luyện gõ bàn phím.",
+                    "Bàn phím, chuột, màn hình, máy in.",
+                    "Ứng dụng từ điển trên điện thoại."
+                ],
+                correctIndex: 2,
+                explanation: "Bàn phím, chuột, màn hình, máy in là các thiết bị phần cứng cụ thể; còn phần mềm trình chiếu, trò chơi hay ứng dụng là phần mềm."
+            },
+            {
+                id: 3,
+                ref: "Câu 1.3",
+                group: 1,
+                topic: "Phần cứng & Phần mềm",
+                question: "Em chỉ thấy được kết quả hoạt động của phần mềm máy tính thông qua bộ phận nào?",
+                options: [
+                    "Thông qua phần cứng của máy tính.",
+                    "Thông qua dây cắm nguồn điện.",
+                    "Thông qua bàn học đặt máy tính.",
+                    "Thông qua sách giáo khoa Tin học."
+                ],
+                correctIndex: 0,
+                explanation: "Phần mềm không có hình dạng vật lí, nên em chỉ nhìn thấy hoặc nghe thấy kết quả hoạt động của phần mềm qua phần cứng (như màn hình, loa, máy in)."
+            },
+            {
+                id: 4,
+                ref: "Câu 2.1",
+                group: 2,
+                topic: "Sử dụng & Bảo quản máy",
+                question: "Phát biểu nào sau đây đúng về mối quan hệ giữa phần cứng và phần mềm?",
+                options: [
+                    "Phần cứng có thể làm việc độc lập, không cần đến phần mềm.",
+                    "Phần mềm có thể tự làm mọi việc, không cần đến phần cứng.",
+                    "Cả phần cứng và phần mềm đều cần thiết để máy tính hoạt động.",
+                    "Máy tính chỉ cần có màn hình và bàn phím là tự động hoạt động."
+                ],
+                correctIndex: 2,
+                explanation: "Phần cứng và phần mềm luôn gắn bó chặt chẽ với nhau; thiếu một trong hai thì máy tính không thể hoạt động được."
+            },
+            {
+                id: 5,
+                ref: "Câu 2.2",
+                group: 2,
+                topic: "Sử dụng & Bảo quản máy",
+                question: "Việc làm nào sau đây là sử dụng máy tính đúng cách để bảo vệ phần cứng và phần mềm?",
+                options: [
+                    "Đặt máy tính ở nơi thoáng mát, khô ráo, sạch sẽ.",
+                    "Để cặp sách hoặc các đồ vật nặng lên trên bàn phím.",
+                    "Sử dụng bút bi để viết lên bề mặt màn hình cảm ứng.",
+                    "Tắt máy tính bằng cách rút trực tiếp dây nguồn điện."
+                ],
+                correctIndex: 0,
+                explanation: "Đặt máy tính ở nơi thoáng mát, khô ráo và sạch sẽ giúp tránh ẩm ướt, bụi bẩn và giữ máy hoạt động bền bỉ."
+            },
+            {
+                id: 6,
+                ref: "Câu 2.3",
+                group: 2,
+                topic: "Sử dụng & Bảo quản máy",
+                question: "Điều gì sẽ xảy ra nếu em tắt máy tính không đúng cách hoặc làm đổ nước vào máy tính?",
+                options: [
+                    "Máy tính chạy nhanh hơn và đẹp hơn.",
+                    "Máy tính bị chập, gây lỗi cho cả phần cứng và phần mềm.",
+                    "Phần mềm tự động được cập nhật phiên bản mới.",
+                    "Màn hình máy tính tự động tăng độ sáng."
+                ],
+                correctIndex: 1,
+                explanation: "Nước gây chập mạch linh kiện phần cứng, còn tắt máy đột ngột dễ làm hỏng dữ liệu và gây lỗi phần mềm."
+            },
+            {
+                id: 7,
+                ref: "Câu 3.1",
+                group: 3,
+                topic: "Kĩ năng gõ bàn phím",
+                question: "Lợi ích của việc gõ bàn phím đúng cách là gì?",
+                options: [
+                    "Tiết kiệm thời gian và bảo vệ sức khỏe.",
+                    "Giúp bàn phím máy tính luôn sạch sẽ.",
+                    "Làm cho màn hình máy tính sáng rõ hơn.",
+                    "Giúp máy tính không bao giờ bị nhiễm virus."
+                ],
+                correctIndex: 0,
+                explanation: "Gõ bàn phím đúng cách giúp em soạn thảo nhanh hơn (tiết kiệm thời gian) và ngồi đúng tư thế để bảo vệ cột sống, đôi mắt."
+            },
+            {
+                id: 8,
+                ref: "Câu 3.2",
+                group: 3,
+                topic: "Kĩ năng gõ bàn phím",
+                question: "Luyện tập thường xuyên và gõ bàn phím đúng cách sẽ giúp em điều gì?",
+                options: [
+                    "Gõ nhanh, chính xác và không cần nhìn bàn phím.",
+                    "Chỉ cần dùng hai ngón tay trỏ để gõ tất cả các phím.",
+                    "Không cần đặt tay lên hàng phím cơ sở khi bắt đầu.",
+                    "Gõ chậm lại nhưng nhìn bàn phím rõ hơn."
+                ],
+                correctIndex: 0,
+                explanation: "Khi quen vị trí các phím bằng mười ngón, em có thể gõ nhanh, gõ đúng mà mắt chỉ cần nhìn vào màn hình."
+            },
+            {
+                id: 9,
+                ref: "Câu 3.3",
+                group: 3,
+                topic: "Kĩ năng gõ bàn phím",
+                question: "Khi gõ bàn phím, tư thế ngồi và đặt tay nào sau đây là đúng?",
+                options: [
+                    "Ngồi cong lưng, gục đầu sát màn hình máy tính.",
+                    "Giữ lưng thẳng, mắt cách màn hình 50–80 cm, hai bàn tay đặt nhẹ lên hàng phím cơ sở.",
+                    "Gõ phím thật mạnh và liên tục không cần nghỉ ngơi.",
+                    "Đặt cổ tay tì mạnh xuống cạnh bàn và chỉ dùng một tay để gõ."
+                ],
+                correctIndex: 1,
+                explanation: "Tư thế chuẩn là lưng thẳng, vai thả lỏng, mắt cách màn hình 50–80 cm và đặt nhẹ các ngón tay lên hàng phím cơ sở."
+            },
+            {
+                id: 10,
+                ref: "Câu 4.1",
+                group: 4,
+                topic: "Gõ hàng phím số & Notepad",
+                question: "Em đặt ngón tay như thế nào sau khi gõ xong một phím trên hàng phím số?",
+                options: [
+                    "Di chuyển ngón tay về vị trí xuất phát trên hàng phím cơ sở.",
+                    "Giữ nguyên ngón tay ở trên hàng phím số.",
+                    "Di chuyển ngón tay xuống hàng phím dưới.",
+                    "Nhấc cả hai bàn tay ra khỏi bàn phím."
+                ],
+                correctIndex: 0,
+                explanation: "Sau khi vươn ngón tay gõ xong một phím bất kì, em luôn đưa ngón tay trở về vị trí xuất phát trên hàng phím cơ sở."
+            },
+            {
+                id: 11,
+                ref: "Câu 4.2",
+                group: 4,
+                topic: "Gõ hàng phím số & Notepad",
+                question: "Trên hàng phím số, ngón trỏ tay trái phụ trách gõ các phím nào?",
+                options: [
+                    "Phím 1 và phím 2.",
+                    "Phím 4 và phím 5.",
+                    "Phím 6 và phím 7.",
+                    "Phím 8 và phím 9."
+                ],
+                correctIndex: 1,
+                explanation: "Theo quy tắc gõ mười ngón, ngón trỏ tay trái phụ trách gõ phím 4 và phím 5 trên hàng phím số."
+            },
+            {
+                id: 12,
+                ref: "Câu 4.3",
+                group: 4,
+                topic: "Gõ hàng phím số & Notepad",
+                question: "Để gõ được chữ in hoa khi soạn thảo văn bản trên Notepad, em dùng phím nào?",
+                options: [
+                    "Phím Tab.",
+                    "Phím Caps Lock hoặc giữ phím Shift.",
+                    "Phím Enter.",
+                    "Phím Backspace."
+                ],
+                correctIndex: 1,
+                explanation: "Em bật phím Caps Lock nếu muốn gõ nhiều chữ in hoa liên tiếp, hoặc giữ phím Shift khi gõ một chữ cái in hoa."
+            },
+            {
+                id: 13,
+                ref: "Câu 5.1",
+                group: 5,
+                topic: "Thông tin trên trang web",
+                question: "Trên trang web thường có các loại thông tin chính nào?",
+                options: [
+                    "Chỉ có thông tin là văn bản và hình ảnh.",
+                    "Chỉ có thông tin là hình ảnh và âm thanh.",
+                    "Chỉ có thông tin là các đoạn video.",
+                    "Văn bản, hình ảnh, âm thanh, video và siêu liên kết."
+                ],
+                correctIndex: 3,
+                explanation: "Trang web rất phong phú, bao gồm văn bản, hình ảnh, âm thanh, video và các siêu liên kết dẫn tới nội dung khác."
+            },
+            {
+                id: 14,
+                ref: "Câu 5.2",
+                group: 5,
+                topic: "Thông tin trên trang web",
+                question: "Văn bản có chứa các loại thông tin như văn bản, hình ảnh, âm thanh, video và siêu liên kết được gọi là gì?",
+                options: [
+                    "Siêu văn bản.",
+                    "Tệp trình chiếu.",
+                    "Thư mục gốc.",
+                    "Máy tìm kiếm."
+                ],
+                correctIndex: 0,
+                explanation: "Siêu văn bản là loại văn bản đặc biệt tích hợp nhiều dạng dữ liệu cùng các siêu liên kết trên trang web."
+            },
+            {
+                id: 15,
+                ref: "Câu 5.3",
+                group: 5,
+                topic: "Thông tin trên trang web",
+                question: "Dấu hiệu nào giúp em nhận biết một vị trí trên trang web có chứa siêu liên kết khi di chuyển chuột tới?",
+                options: [
+                    "Con trỏ chuột biến thành hình bàn tay chỉ ngón trỏ.",
+                    "Màn hình máy tính tự động tắt.",
+                    "Con trỏ chuột biến mất hoàn toàn.",
+                    "Bàn phím phát ra tiếng kêu bíp."
+                ],
+                correctIndex: 0,
+                explanation: "Khi đưa con trỏ chuột vào chữ hoặc hình ảnh có chứa siêu liên kết, con trỏ chuột sẽ chuyển thành hình bàn tay chỉ ngón trỏ."
+            },
+            {
+                id: 16,
+                ref: "Câu 6.1",
+                group: 6,
+                topic: "An toàn trên Internet",
+                question: "Nếu cố tình truy cập vào trang web không phù hợp lứa tuổi và không nên xem, em có thể gặp tác hại nào?",
+                options: [
+                    "Bị lừa đảo, dụ dỗ, bắt nạt trên mạng và lãng phí thời gian.",
+                    "Máy tính của em bị hỏng bàn phím và chuột.",
+                    "Tốc độ gõ bàn phím của em tăng lên nhanh chóng.",
+                    "Các thư mục trong máy tính tự động bị đổi tên."
+                ],
+                correctIndex: 0,
+                explanation: "Các trang web xấu có thể chứa nội dung độc hại, khiến em bị lừa đảo, dụ dỗ, bắt nạt trên mạng và mất thời gian học tập."
+            },
+            {
+                id: 17,
+                ref: "Câu 6.2",
+                group: 6,
+                topic: "An toàn trên Internet",
+                question: "Khi vô tình mở phải một trang web có nội dung xấu, không phù hợp với lứa tuổi, em nên làm gì?",
+                options: [
+                    "Tiếp tục xem cho hết nội dung trang web đó.",
+                    "Chia sẻ đường link trang web đó cho các bạn cùng lớp.",
+                    "Đóng trang web ngay lập tức và báo cho thầy cô hoặc bố mẹ biết.",
+                    "Tải các trò chơi miễn phí trên trang web đó về máy."
+                ],
+                correctIndex: 2,
+                explanation: "Em cần đóng ngay trang web đó lại và nói với bố mẹ hoặc thầy cô để được bảo vệ và hướng dẫn kịp thời."
+            },
+            {
+                id: 18,
+                ref: "Câu 6.3",
+                group: 6,
+                topic: "An toàn trên Internet",
+                question: "Vì sao học sinh tiểu học cần có sự đồng hành, hướng dẫn của người lớn khi truy cập Internet?",
+                options: [
+                    "Vì trên Internet có nhiều thông tin độc hại, trò chơi bạo lực không phù hợp lứa tuổi.",
+                    "Vì học sinh tiểu học không biết cách bật màn hình máy tính.",
+                    "Vì máy tính chỉ hoạt động khi có người lớn ngồi bên cạnh.",
+                    "Vì Internet chỉ dùng để người lớn làm việc."
+                ],
+                correctIndex: 0,
+                explanation: "Sự hướng dẫn của thầy cô và cha mẹ giúp các em tránh xa nội dung độc hại và sử dụng Internet an toàn, bổ ích."
+            },
+            {
+                id: 19,
+                ref: "Câu 7.1",
+                group: 7,
+                topic: "Tìm kiếm thông tin",
+                question: "Để tìm kiếm thông tin về địa danh Hồ Gươm bằng máy tìm kiếm google.com, từ khóa nào là ngắn gọn và chính xác nhất?",
+                options: [
+                    "Hồ Gươm.",
+                    "Hồ nước ở thủ đô Hà Nội có rùa quý hiếm sinh sống.",
+                    "Chiếc gươm thần dưới hồ nước đẹp nhất ở Hà Nội.",
+                    "Việt Nam."
+                ],
+                correctIndex: 0,
+                explanation: "Từ khóa 'Hồ Gươm' ngắn gọn, nêu đúng tên địa danh cần tìm nên máy tìm kiếm sẽ trả về kết quả chính xác nhất."
+            },
+            {
+                id: 20,
+                ref: "Câu 7.2",
+                group: 7,
+                topic: "Tìm kiếm thông tin",
+                question: "Thứ tự đúng của các bước tìm kiếm thông tin trên Internet bằng máy tìm kiếm là gì? (1) Truy cập vào máy tìm kiếm. (2) Gõ từ khóa vào ô tìm kiếm rồi nhấn Enter. (3) Xác định từ khóa. (4) Nháy chuột vào siêu liên kết để xem thông tin.",
+                options: [
+                    "(1) -> (2) -> (3) -> (4).",
+                    "(3) -> (1) -> (2) -> (4).",
+                    "(2) -> (3) -> (1) -> (4).",
+                    "(4) -> (1) -> (2) -> (3)."
+                ],
+                correctIndex: 1,
+                explanation: "Quy trình chuẩn gồm 4 bước: (3) Xác định từ khóa -> (1) Truy cập máy tìm kiếm -> (2) Gõ từ khóa và nhấn Enter -> (4) Chọn siêu liên kết để xem."
+            },
+            {
+                id: 21,
+                ref: "Câu 7.3",
+                group: 7,
+                topic: "Tìm kiếm thông tin",
+                question: "Nhóm của Minh cần tìm thông tin về vai trò của không khí đối với con người. Bạn nào chọn từ khóa tìm kiếm phù hợp nhất?",
+                options: [
+                    "Khoa chọn từ khóa: Không khí.",
+                    "An chọn từ khóa: Bầu trời.",
+                    "Minh chọn từ khóa: Vai trò của không khí đối với con người.",
+                    "Hoa chọn từ khóa: Con người."
+                ],
+                correctIndex: 2,
+                explanation: "Từ khóa của Minh thể hiện đầy đủ và trọng tâm nội dung cần tìm hiểu là vai trò của không khí đối với con người."
+            },
+            {
+                id: 22,
+                ref: "Câu 8.1",
+                group: 8,
+                topic: "Quản lí tệp & Thư mục",
+                question: "Khi em muốn một tệp hoặc thư mục tồn tại ở cả thư mục cũ và thư mục mới thì em sử dụng thao tác nào?",
+                options: [
+                    "Sao chép (Copy).",
+                    "Di chuyển (Cut).",
+                    "Xóa (Delete).",
+                    "Đổi tên (Rename)."
+                ],
+                correctIndex: 0,
+                explanation: "Thao tác Sao chép (Copy) tạo ra một bản sao mới ở thư mục đích mà vẫn giữ nguyên bản gốc ở thư mục cũ."
+            },
+            {
+                id: 23,
+                ref: "Câu 8.2",
+                group: 8,
+                topic: "Quản lí tệp & Thư mục",
+                question: "Bạn An muốn chuyển thư mục Thu An từ thư mục Nhom 1 sang thư mục Nhom 2 sao cho trong Nhom 1 không còn thư mục Thu An nữa. Cách nào nhanh nhất?",
+                options: [
+                    "Tạo mới thư mục Thu An ở Nhom 2 rồi gõ lại toàn bộ dữ liệu.",
+                    "Di chuyển thư mục Thu An từ Nhom 1 sang Nhom 2.",
+                    "Đổi tên thư mục Nhom 1 thành thư mục Thu An.",
+                    "Sao chép thư mục Thu An sang Nhom 2 và giữ nguyên cả hai nơi."
+                ],
+                correctIndex: 1,
+                explanation: "Thao tác Di chuyển (Cut và Paste) sẽ đưa thư mục sang vị trí mới và không còn giữ lại ở vị trí cũ."
+            },
+            {
+                id: 24,
+                ref: "Câu 8.3",
+                group: 8,
+                topic: "Quản lí tệp & Thư mục",
+                question: "Khi di chuyển một thư mục đến thư mục khác thì các tệp và thư mục con nằm bên trong thư mục đó sẽ như thế nào?",
+                options: [
+                    "Tất cả tệp và thư mục con bên trong cũng được di chuyển theo.",
+                    "Các tệp bên trong bị xóa sạch, chỉ còn lại thư mục rỗng.",
+                    "Các tệp bên trong vẫn nằm lại ở vị trí cũ.",
+                    "Tên của tất cả các tệp bên trong bị đổi thành chữ số."
+                ],
+                correctIndex: 0,
+                explanation: "Thư mục giống như một chiếc hộp chứa; khi chuyển chiếc hộp đi thì mọi đồ vật bên trong cũng đi theo."
+            },
+            {
+                id: 25,
+                ref: "Câu 9.1",
+                group: 9,
+                topic: "An toàn dữ liệu",
+                question: "Hành động nào của bạn nhỏ dưới đây là KHÔNG ĐÚNG khi thực hành trên máy tính?",
+                options: [
+                    "Minh sao chép tệp ảnh của mình vào thư mục cá nhân.",
+                    "An xóa các tệp nháp do chính mình tạo ra.",
+                    "Huy tự ý xóa tệp trong thư mục Windows ở ổ đĩa C:.",
+                    "Khoa đổi tên thư mục bài tập của mình."
+                ],
+                correctIndex: 2,
+                explanation: "Thư mục Windows ở ổ đĩa C: chứa các tệp hệ thống quan trọng; tự ý xóa sẽ làm máy tính bị lỗi không khởi động được."
+            },
+            {
+                id: 26,
+                ref: "Câu 9.2",
+                group: 9,
+                topic: "An toàn dữ liệu",
+                question: "Khi đổi tên tệp trên máy tính, vì sao em không nên đổi phần mở rộng của tệp (ví dụ: .pptx, .docx)?",
+                options: [
+                    "Vì có thể dẫn đến lỗi không mở được tệp.",
+                    "Vì sẽ làm bàn phím bị kẹt phím.",
+                    "Vì sẽ làm mất kết nối Internet của máy tính.",
+                    "Vì máy tính sẽ tự động tắt nguồn ngay lập tức."
+                ],
+                correctIndex: 0,
+                explanation: "Phần mở rộng giúp máy tính nhận biết loại tệp để chọn phần mềm mở phù hợp; đổi sai sẽ khiến máy không mở được tệp."
+            },
+            {
+                id: 27,
+                ref: "Câu 9.3",
+                group: 9,
+                topic: "An toàn dữ liệu",
+                question: "Khi muốn cài đặt hoặc sử dụng một phần mềm mới trên máy tính của gia đình hoặc nhà trường, em cần thực hiện nguyên tắc nào?",
+                options: [
+                    "Tự ý tải về và cài đặt bất kì phần mềm miễn phí nào trên mạng.",
+                    "Chỉ được sử dụng phần mềm khi được phép của thầy cô hoặc người lớn.",
+                    "Cài đặt tất cả các trò chơi có quảng cáo tặng quà trên trang web.",
+                    "Xóa bớt các phần mềm của hệ thống để lấy chỗ cài trò chơi."
+                ],
+                correctIndex: 1,
+                explanation: "Luôn hỏi ý kiến thầy cô hoặc người lớn trước khi cài đặt phần mềm lạ để tránh phần mềm độc hại hoặc virus."
+            },
+            {
+                id: 28,
+                ref: "Câu 10.1",
+                group: 10,
+                topic: "Gõ tiếng Việt & PowerPoint",
+                question: "Phần mềm nào dưới đây hỗ trợ em gõ chữ tiếng Việt có dấu trên máy tính?",
+                options: [
+                    "Unikey (hoặc EVkey, Vietkey).",
+                    "Microsoft PowerPoint.",
+                    "CuuLongedu.",
+                    "Kiran's Typing Tutor."
+                ],
+                correctIndex: 0,
+                explanation: "Unikey (hoặc EVkey, Vietkey) là bộ gõ tiếng Việt phổ biến giúp em gõ các dấu thanh và chữ cái tiếng Việt (ă, â, đ, ê, ô, ơ, ư)."
+            },
+            {
+                id: 29,
+                ref: "Câu 10.2",
+                group: 10,
+                topic: "Gõ tiếng Việt & PowerPoint",
+                question: "Trong phần mềm trình chiếu PowerPoint, để định dạng phông chữ, kiểu chữ, cỡ chữ và màu chữ cho văn bản, em sử dụng các nút lệnh trong nhóm lệnh nào?",
+                options: [
+                    "Nhóm lệnh Font của dải lệnh Home.",
+                    "Nhóm lệnh Slides của dải lệnh Home.",
+                    "Nhóm lệnh Images của dải lệnh Insert.",
+                    "Nhóm lệnh Themes của dải lệnh Design."
+                ],
+                correctIndex: 0,
+                explanation: "Nhóm lệnh Font trên dải lệnh Home chứa đầy đủ các nút chọn phông chữ, cỡ chữ, in đậm, in nghiêng, gạch chân và màu chữ."
+            },
+            {
+                id: 30,
+                ref: "Câu 10.3",
+                group: 10,
+                topic: "Gõ tiếng Việt & PowerPoint",
+                question: "Để tạo danh sách dạng gạch đầu dòng cho các ý liệt kê trên trang chiếu, sau khi chọn phần văn bản, em nháy chọn nút lệnh nào trong nhóm Paragraph?",
+                options: [
+                    "Nút lệnh Bullets.",
+                    "Nút lệnh Font Color.",
+                    "Nút lệnh Bold (B).",
+                    "Nút lệnh Italic (I)."
+                ],
+                correctIndex: 0,
+                explanation: "Nút lệnh Bullets trong nhóm Paragraph dùng để tạo các kí hiệu đầu dòng (dấu chấm tròn, gạch đầu dòng...) cho danh sách."
+            }
+        ];
+
+        // Nhóm bộ lọc chủ đề theo đúng yêu cầu
+        const FILTER_GROUPS = [
+            { id: 'all', label: 'Tất cả (30 câu)' },
+            { id: '1-3', label: 'Câu 1–3: Phần cứng & Bàn phím', groups: [1, 2, 3] },
+            { id: '4-6', label: 'Câu 4–6: Internet & An toàn mạng', groups: [4, 5, 6] },
+            { id: '7-10', label: 'Câu 7–10: Tìm kiếm, Thư mục & PowerPoint', groups: [7, 8, 9, 10] }
+        ];
+
+        const PRAISE_MESSAGES = [
+            "Chính xác! Giỏi quá! 🎉",
+            "Tuyệt vời! Em làm đúng rồi! 🌟",
+            "Xuất sắc luôn! Tiếp tục phát huy nhé! 👏",
+            "Hoan hô! Câu trả lời hoàn toàn chính xác! 🏆",
+            "Thông minh quá! Em nắm bài rất vững! 🚀"
+        ];
+
+        const ENCOURAGE_MESSAGES = [
+            "Chưa chính xác rồi, cùng xem đáp án đúng nhé! 💡",
+            "Tiếc quá! Đừng lo, em xem giải thích bên dưới để nhớ bài hơn nha! 🌱",
+            "Gần đúng rồi! Em hãy đọc kỹ gợi ý màu xanh bên dưới nhé! ✨"
+        ];
+
+        let currentFilter = 'all';
+        let isShuffled = false;
+        let userAnswers = {};
+        let preparedOptionsMap = {};
+
+        // Chuẩn bị thứ tự phương án cho tất cả câu hỏi
+        function prepareAllOptions() {
+            QUIZ_DATA.forEach(q => {
+                const items = q.options.map((text, idx) => ({
+                    text: text,
+                    isCorrect: idx === q.correctIndex
+                }));
+
+                if (isShuffled) {
+                    for (let i = items.length - 1; i > 0; i--) {
+                        const j = Math.floor(Math.random() * (i + 1));
+                        [items[i], items[j]] = [items[j], items[i]];
+                    }
+                }
+                preparedOptionsMap[q.id] = items;
+            });
+        }
+
+        // Bật/tắt chế độ xáo trộn đáp án
+        function toggleShuffle() {
+            isShuffled = !isShuffled;
+            const btn = document.getElementById('btn-shuffle');
+            const label = document.getElementById('shuffle-label');
+
+            if (isShuffled) {
+                btn.classList.add('active');
+                label.textContent = 'Trộn đáp án: Bật';
+            } else {
+                btn.classList.remove('active');
+                label.textContent = 'Trộn đáp án: Tắt';
+            }
+
+            // Chỉ xáo trộn lại những câu chưa trả lời
+            QUIZ_DATA.forEach(q => {
+                if (!userAnswers[q.id]) {
+                    const items = q.options.map((text, idx) => ({
+                        text: text,
+                        isCorrect: idx === q.correctIndex
+                    }));
+                    if (isShuffled) {
+                        for (let i = items.length - 1; i > 0; i--) {
+                            const j = Math.floor(Math.random() * (i + 1));
+                            [items[i], items[j]] = [items[j], items[i]];
+                        }
+                    }
+                    preparedOptionsMap[q.id] = items;
+                }
+            });
+
+            renderQuestions();
+        }
+
+        // Hiển thị thanh lọc chủ đề
+        function renderFilters() {
+            const container = document.getElementById('filter-container');
+            container.innerHTML = FILTER_GROUPS.map(fg => {
+                const activeClass = currentFilter === fg.id ? 'active' : '';
+                return `<button type="button" class="filter-btn ${activeClass}" onclick="setFilter('${fg.id}')">${fg.label}</button>`;
+            }).join('');
+        }
+
+        function setFilter(filterId) {
+            currentFilter = filterId;
+            renderFilters();
+            renderQuestions();
+        }
+
+        // Cập nhật thanh tiến độ
+        function updateProgress() {
+            const answeredCount = Object.keys(userAnswers).length;
+            const totalCount = QUIZ_DATA.length;
+            const percentage = Math.round((answeredCount / totalCount) * 100);
+
+            document.getElementById('progress-bar').style.width = `${percentage}%`;
+            document.getElementById('progress-text').textContent = `Đã làm: ${answeredCount} / ${totalCount} câu`;
+        }
+
+        // Chấm điểm tức thì ngay khi học sinh chọn đáp án
+        function selectOption(questionId, optionIndex) {
+            if (userAnswers[questionId]) return;
+
+            const options = preparedOptionsMap[questionId];
+            const chosenOption = options[optionIndex];
+            const isCorrect = chosenOption.isCorrect;
+
+            const feedbackTitle = isCorrect
+                ? PRAISE_MESSAGES[Math.floor(Math.random() * PRAISE_MESSAGES.length)]
+                : ENCOURAGE_MESSAGES[Math.floor(Math.random() * ENCOURAGE_MESSAGES.length)];
+
+            userAnswers[questionId] = {
+                selectedDisplayIndex: optionIndex,
+                isCorrect: isCorrect,
+                feedbackTitle: feedbackTitle
+            };
+
+            updateProgress();
+            updateSingleQuestionCard(questionId);
+        }
+
+        // Tạo HTML cho 1 thẻ câu hỏi
+        function buildQuestionCardHTML(q) {
+            const answerState = userAnswers[q.id];
+            const isAnswered = Boolean(answerState);
+            const options = preparedOptionsMap[q.id];
+            const letters = ['A', 'B', 'C', 'D'];
+
+            let cardStateClass = '';
+            if (isAnswered) {
+                cardStateClass = answerState.isCorrect ? 'answered-correct' : 'answered-wrong';
+            }
+
+            const optionsHTML = options.map((opt, idx) => {
+                let stateClass = '';
+                let statusIcon = '';
+
+                if (isAnswered) {
+                    const isSelected = idx === answerState.selectedDisplayIndex;
+                    if (opt.isCorrect) {
+                        stateClass = 'is-correct';
+                        statusIcon = `
+                            <span class="status-icon correct" aria-label="Đúng">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg>
+                            </span>
+                        `;
+                    } else if (isSelected && !opt.isCorrect) {
+                        stateClass = 'is-wrong';
+                        statusIcon = `
+                            <span class="status-icon wrong" aria-label="Sai">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                                </svg>
+                            </span>
+                        `;
+                    } else {
+                        stateClass = 'is-dimmed';
+                    }
+                }
+
+                return `
+                    <button type="button"
+                        ${isAnswered ? 'disabled' : `onclick="selectOption(${q.id}, ${idx})"`}
+                        class="opt-btn ${stateClass}">
+                        <span class="opt-letter">${letters[idx]}</span>
+                        <span class="opt-content">${opt.text}</span>
+                        ${statusIcon}
+                    </button>
+                `;
+            }).join('');
+
+            let feedbackHTML = '';
+            if (isAnswered) {
+                const fbClass = answerState.isCorrect ? 'correct' : 'wrong';
+                feedbackHTML = `
+                    <div class="feedback-box ${fbClass}">
+                        <div class="feedback-title">${answerState.feedbackTitle}</div>
+                        <div class="feedback-exp"><strong>Giải thích:</strong> ${q.explanation}</div>
+                    </div>
+                `;
+            }
+
+            return `
+                <article id="question-card-${q.id}" class="q-card ${cardStateClass}">
+                    <div class="q-meta">
+                        <div class="q-badges">
+                            <span class="badge-num">Câu ${q.id}</span>
+                            <span class="badge-ref">Đề cương: ${q.ref}</span>
+                        </div>
+                        <span class="badge-topic">${q.topic}</span>
+                    </div>
+                    <h3 class="q-text">${q.question}</h3>
+                    <div class="options-group">
+                        ${optionsHTML}
+                    </div>
+                    ${feedbackHTML}
+                </article>
+            `;
+        }
+
+        function updateSingleQuestionCard(questionId) {
+            const q = QUIZ_DATA.find(item => item.id === questionId);
+            const cardEl = document.getElementById(`question-card-${questionId}`);
+            if (q && cardEl) {
+                cardEl.outerHTML = buildQuestionCardHTML(q);
+            }
+        }
+
+        function renderQuestions() {
+            const container = document.getElementById('questions-container');
+            const filterObj = FILTER_GROUPS.find(f => f.id === currentFilter);
+
+            const filteredQuestions = currentFilter === 'all'
+                ? QUIZ_DATA
+                : QUIZ_DATA.filter(q => filterObj.groups.includes(q.group));
+
+            document.getElementById('filter-count').textContent = `Đang hiện: ${filteredQuestions.length} câu`;
+            container.innerHTML = filteredQuestions.map(q => buildQuestionCardHTML(q)).join('');
+        }
+
+        // Hộp thoại xác nhận làm lại từ đầu
+        function openResetModal() {
+            document.getElementById('reset-modal').classList.add('open');
+        }
+
+        function closeResetModal() {
+            document.getElementById('reset-modal').classList.remove('open');
+        }
+
+        function confirmReset() {
+            userAnswers = {};
+            prepareAllOptions();
+            updateProgress();
+            renderQuestions();
+            closeResetModal();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Tải chính tệp HTML sạch sẽ về máy để chạy offline 100%
+        function downloadOfflineHTML() {
+            // Tạo bản sao DOM sạch (chưa có trạng thái đang làm dở) để học sinh mở mới từ đầu
+            const clonedDoc = document.documentElement.cloneNode(true);
+            const qContainer = clonedDoc.querySelector('#questions-container');
+            if (qContainer) qContainer.innerHTML = '';
+            const fContainer = clonedDoc.querySelector('#filter-container');
+            if (fContainer) fContainer.innerHTML = '';
+            const pBar = clonedDoc.querySelector('#progress-bar');
+            if (pBar) pBar.style.width = '0%';
+            const pText = clonedDoc.querySelector('#progress-text');
+            if (pText) pText.textContent = 'Đã làm: 0 / 30 câu';
+            const shuffleBtn = clonedDoc.querySelector('#btn-shuffle');
+            if (shuffleBtn) shuffleBtn.classList.remove('active');
+            const shuffleLbl = clonedDoc.querySelector('#shuffle-label');
+            if (shuffleLbl) shuffleLbl.textContent = 'Trộn đáp án: Tắt';
+            const modalEl = clonedDoc.querySelector('#reset-modal');
+            if (modalEl) modalEl.classList.remove('open');
+            const toastEl = clonedDoc.querySelector('#toast-msg');
+            if (toastEl) toastEl.classList.remove('show');
+
+            const fullHTML = '<!DOCTYPE html>\n' + clonedDoc.outerHTML;
+            const blob = new Blob([fullHTML], { type: 'text/html;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = 'OnTap_TinHoc_Lop4_HauThanh.html';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+
+            // Hiển thị thông báo nhỏ ở góc màn hình
+            const toast = document.getElementById('toast-msg');
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3200);
+        }
+
+        // Khởi tạo khi tải trang
+        window.addEventListener('DOMContentLoaded', () => {
+            prepareAllOptions();
+            renderFilters();
+            renderQuestions();
+            updateProgress();
+        });
+    </script>
+</body>
+</html>
